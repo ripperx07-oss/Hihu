@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Fauzia Ramadhani</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Dancing Script & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk memainkan lagu ulang tahun tanpa file MP3 eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            background: #1a0b2e;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Latar Belakang Gradien Sunset Beranimasi */
+        .sunset-bg {
+            background: linear-gradient(180deg, 
+                #1e1b4b 0%, 
+                #4c1d95 25%, 
+                #be185d 50%, 
+                #ea580c 75%, 
+                #fbbf24 100%);
+            background-size: 100% 200%;
+            animation: sunsetShift 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes sunsetShift {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 30%; }
+        }
+
+        /* Efek Matahari Terbenam */
+        .sun {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #fef08a 0%, #fb923c 50%, #f43f5e 100%);
+            box-shadow: 0 0 80px 20px rgba(251, 146, 60, 0.5), 0 0 140px 40px rgba(244, 63, 94, 0.3);
+            position: absolute;
+            bottom: 18%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            animation: sunGlow 6s ease-in-out infinite alternate;
+        }
+
+        @media (min-width: 768px) {
+            .sun {
+                width: 320px;
+                height: 320px;
+                bottom: 15%;
+            }
+        }
+
+        @keyframes sunGlow {
+            0% { box-shadow: 0 0 70px 15px rgba(251, 146, 60, 0.4), 0 0 120px 35px rgba(244, 63, 94, 0.25); }
+            100% { box-shadow: 0 0 100px 30px rgba(253, 224, 71, 0.6), 0 0 160px 55px rgba(244, 63, 94, 0.4); }
+        }
+
+        /* Refleksi Laut */
+        .ocean {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 22%;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(15, 23, 42, 0.95) 100%);
+            backdrop-filter: blur(4px);
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .ocean-shimmer {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(253, 224, 71, 0.45) 0%, rgba(244, 63, 94, 0.1) 100%);
+            filter: blur(12px);
+            animation: shimmer 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes shimmer {
+            0% { width: 35%; opacity: 0.6; }
+            100% { width: 48%; opacity: 0.9; }
+        }
+
+        /* Efek Kaca (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Animasi Melayang */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Animasi Partikel Bintang/Cahaya */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 0.95; transform: scale(1.2); }
+        }
+
+        /* Animasi Gelombang Musik */
+        .bar {
+            width: 4px;
+            background: #fde047;
+            border-radius: 9999px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+        .paused .bar {
+            animation-play-state: paused;
+            height: 6px !important;
+        }
+        @keyframes bounce {
+            0%, 100% { height: 6px; }
+            50% { height: 20px; }
+        }
+    </style>
+</head>
+<body class="sunset-bg min-h-screen w-full relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Lapisan Bintang di Langit -->
+    <div id="stars-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Matahari Terbenam -->
+    <div class="sun"></div>
+
+    <!-- Siluet Burung Terbang (SVG) -->
+    <svg class="fixed top-20 left-[15%] w-16 h-16 text-indigo-950/60 z-10 pointer-events-none animate-pulse" viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M10 30 Q 25 15 40 30 Q 55 15 70 30" />
+        <path d="M45 15 Q 55 5 65 15 Q 75 5 85 15" transform="scale(0.6) translate(40, -10)" />
+    </svg>
+
+    <!-- Lautan & Pantulan Cahaya -->
+    <div class="ocean pointer-events-none">
+        <div class="ocean-shimmer"></div>
+    </div>
+
+    <!-- Canvas Confetti -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+
+    <!-- Kartu Utama Ucapan Ulang Tahun -->
+    <main class="relative z-20 w-full max-w-xl glass-card rounded-3xl p-6 sm:p-10 text-center text-white floating">
+        
+        <!-- Badge Tanggal/Judul -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm font-medium tracking-wider uppercase mb-6 text-amber-100">
+            <span>✨ Edisi Spesial</span>
+            <span>•</span>
+            <span>Ke-22 Tahun</span>
+        </div>
+
+        <!-- Judul Besar -->
+        <h1 class="font-script text-5xl sm:text-7xl text-amber-200 drop-shadow-md mb-2">
+            Happy Birthday
+        </h1>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white drop-shadow mb-6">
+            Fauzia Ramadhani
+        </h2>
+
+        <!-- Garis Pemisah Estetik -->
+        <div class="flex items-center justify-center gap-3 mb-6">
+            <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-amber-200/70"></span>
+            <span class="text-amber-300 text-lg">🌅</span>
+            <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-amber-200/70"></span>
+        </div>
+
+        <!-- Pesan / Doa -->
+        <p class="text-sm sm:text-base text-rose-50/95 leading-relaxed font-light mb-8 px-2">
+            Seperti indahnya matahari terbenam yang menutup hari dengan hangat dan menenangkan, semoga di usia yang ke-22 ini hidupmu selalu dipenuhi cahaya kebahagiaan, kesehatan yang melimpah, dan impian-impian yang satu per satu terwujud. Teruslah bersinar dan menjadi pribadi yang menginspirasi, Fauzia!
+        </p>
+
+        <!-- Kontrol Lagu Ulang Tahun -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button id="play-btn" class="w-full sm:w-auto flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-white font-medium shadow-lg shadow-orange-900/40 transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+                <svg id="play-icon" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="pause-icon" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+                <span id="btn-text">Putar Lagu Ulang Tahun</span>
+                <div id="equalizer" class="flex items-end gap-1 h-5 paused">
+                    <div class="bar" style="animation-delay: 0.0s;"></div>
+                    <div class="bar" style="animation-delay: 0.2s;"></div>
+                    <div class="bar" style="animation-delay: 0.4s;"></div>
+                </div>
+            </button>
+
+            <button id="wish-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-medium transition-all duration-300 cursor-pointer">
+                🎉 Tiup Lilin & Rayakan
+            </button>
+        </div>
+
+        <!-- Status Lirik / Notifikasi Kecil -->
+        <div id="lyric-display" class="mt-6 h-6 text-sm text-amber-200 font-medium tracking-wide transition-opacity duration-300">
+            Klik tombol di atas untuk mendengarkan lagu 🎵
+        </div>
+
+    </main>
+
+    <!-- Footer Kecil -->
+    <footer class="relative z-20 mt-6 text-center text-xs text-white/70">
+        Dibuat khusus untuk <span class="text-amber-200 font-medium">Fauzia Ramadhani</span>
+    </footer>
+
+    <script>
+        // 1. Membuat Bintang Berkelip di Langit Atas
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 45; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2.5 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.top = `${Math.random() * 50}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            star.style.animationDelay = `${Math.random() * 2}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // 2. Sistem Confetti Sederhana & Responsif (Canvas)
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfetti(amount = 80) {
+            const colors = ['#fde047', '#fb923c', '#f43f5e', '#f472b6', '#ffffff', '#c084fc'];
+            for (let i = 0; i < amount; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: -10 - Math.random() * 100,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 6 - 3
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiParticles.forEach((p, index) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size / 2);
+                ctx.restore();
+
+                if (p.y > canvas.height + 20) {
+                    confettiParticles.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        // 3. Pemutar Lagu "Happy Birthday" dengan Tone.js (Suara Music Box Lembut)
+        const playBtn = document.getElementById('play-btn');
+        const wishBtn = document.getElementById('wish-btn');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const btnText = document.getElementById('btn-text');
+        const equalizer = document.getElementById('equalizer');
+        const lyricDisplay = document.getElementById('lyric-display');
+
+        let isPlaying = false;
+        let synth = null;
+        let part = null;
+
+        // Melodi "Happy Birthday" dalam notasi musik & lirik
+        const happyBirthdayMelody = [
+            // Happy birthday to you
+            { note: "C4", duration: "8n", time: "0:0:0", lyric: "Happy birthday to you..." },
+            { note: "C4", duration: "8n", time: "0:0:2", lyric: "Happy birthday to you..." },
+            { note: "D4", duration: "4n", time: "0:1:0", lyric: "Happy birthday to you..." },
+            { note: "C4", duration: "4n", time: "0:2:0", lyric: "Happy birthday to you..." },
+            { note: "F4", duration: "4n", time: "0:3:0", lyric: "Happy birthday to you..." },
+            { note: "E4", duration: "2n", time: "1:0:0", lyric: "Happy birthday to you ✨" },
+
+            // Happy birthday to you
+            { note: "C4", duration: "8n", time: "1:2:0", lyric: "Happy birthday to you..." },
+            { note: "C4", duration: "8n", time: "1:2:2", lyric: "Happy birthday to you..." },
+            { note: "D4", duration: "4n", time: "1:3:0", lyric: "Happy birthday to you..." },
+            { note: "C4", duration: "4n", time: "2:0:0", lyric: "Happy birthday to you..." },
+            { note: "G4", duration: "4n", time: "2:1:0", lyric: "Happy birthday to you..." },
+            { note: "F4", duration: "2n", time: "2:2:0", lyric: "Happy birthday to you 🌅" },
+
+            // Happy birthday dear Fauzia
+            { note: "C4", duration: "8n", time: "3:0:0", lyric: "Happy birthday dear Fauzia..." },
+            { note: "C4", duration: "8n", time: "3:0:2", lyric: "Happy birthday dear Fauzia..." },
+            { note: "C5", duration: "4n", time: "3:1:0", lyric: "Happy birthday dear Fauzia..." },
+            { note: "A4", duration: "4n", time: "3:2:0", lyric: "Happy birthday dear Fauzia..." },
+            { note: "F4", duration: "4n", time: "3:3:0", lyric: "Happy birthday dear Fauzia..." },
+            { note: "E4", duration: "4n", time: "4:0:0", lyric: "Happy birthday dear Fauzia..." },
+            { note: "D4", duration: "2n", time: "4:1:0", lyric: "Happy birthday dear Fauzia 💖" },
+
+            // Happy birthday to you
+            { note: "Bb4", duration: "8n", time: "4:3:0", lyric: "Happy birthday to you..." },
+            { note: "Bb4", duration: "8n", time: "4:3:2", lyric: "Happy birthday to you..." },
+            { note: "A4", duration: "4n", time: "5:0:0", lyric: "Happy birthday to you..." },
+            { note: "F4", duration: "4n", time: "5:1:0", lyric: "Happy birthday to you..." },
+            { note: "G4", duration: "4n", time: "5:2:0", lyric: "Happy birthday to you..." },
+            { note: "F4", duration: "2n", time: "5:3:0", lyric: "Selamat Ulang Tahun, Fauzia! 🎉" }
+        ];
+
+        async function setupAudio() {
+            await Tone.start();
+            // Efek Reverb agar terdengar syahdu seperti suasana senja
+            const reverb = new Tone.Reverb({ decay: 2.5, wet: 0.4 }).toDestination();
+            synth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "triangle" },
+                envelope: {
+                    attack: 0.02,
+                    decay: 0.2,
+                    sustain: 0.3,
+                    release: 1.2
+                }
+            }).connect(reverb);
+
+            Tone.Transport.bpm.value = 110;
+
+            part = new Tone.Part((time, value) => {
+                synth.triggerAttackRelease(value.note, value.duration, time);
+                Tone.Draw.schedule(() => {
+                    lyricDisplay.textContent = value.lyric;
+                }, time);
+            }, happyBirthdayMelody).start(0);
+
+            part.loop = true;
+            part.loopEnd = "6:2:0";
+        }
+
+        playBtn.addEventListener('click', async () => {
+            if (!synth) {
+                await setupAudio();
+            }
+
+            if (!isPlaying) {
+                Tone.Transport.start();
+                isPlaying = true;
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                btnText.textContent = "Jeda Lagu";
+                equalizer.classList.remove('paused');
+                createConfetti(40);
+            } else {
+                Tone.Transport.pause();
+                isPlaying = false;
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                btnText.textContent = "Lanjutkan Lagu";
+                equalizer.classList.add('paused');
+                lyricDisplay.textContent = "Lagu dijeda";
+            }
+        });
+
+        wishBtn.addEventListener('click', () => {
+            createConfetti(100);
+            lyricDisplay.textContent = "🎉 Make a wish, Fauzia Ramadhani! Semoga semua doa terbaik terkabul ✨";
+        });
+    </script>
+</body>
+</html>
